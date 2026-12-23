@@ -1,0 +1,96 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Verify version & publish release zip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Verify tag version matches plugin version
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME#v}"
+          HEADER=$(awk -F': *' '/^ \* Version:/{print $2; exit}' neocdn-media-offload.php)
+          CONST=$(sed -nE "s/^define\( 'NEOCDN_MEDIA_OFFLOAD_VERSION', '([^']+)' \);.*/\1/p" neocdn-media-offload.php)
+          STABLE=$(awk -F': *' '/^Stable tag:/{print $2; exit}' readme.txt | tr -d '\r ')
+
+          echo "tag=$TAG header=$HEADER constant=$CONST stable=$STABLE"
+
+          if [ -z "$HEADER" ] || [ -z "$CONST" ] || [ -z "$STABLE" ]; then
+            echo "::error::Could not extract all versions"; exit 1
+          fi
+          if [ "$TAG" != "$HEADER" ] || [ "$TAG" != "$CONST" ] || [ "$TAG" != "$STABLE" ]; then
+            echo "::error::Version mismatch: tag($TAG) vs header($HEADER) vs constant($CONST) vs stable($STABLE)"
+            exit 1
+          fi
+
+      - name: Install runtime dependencies (plugin-update-checker)
+        run: |
+          mkdir -p vendor
+          curl -fsSL --retry 3 -o /tmp/puc.zip \
+            "https://github.com/YahnisElsts/plugin-update-checker/archive/refs/tags/v6.0.zip"
+          unzip -q /tmp/puc.zip -d /tmp/puc
+          mkdir -p vendor/plugin-update-checker
+          cp -r /tmp/puc/plugin-update-checker-6.0/. vendor/plugin-update-checker/
+
+      - name: Build clean zip
+        id: build
+        run: |
+          set -euo pipefail
+          # Sanity: required files present.
+          for f in neocdn-media-offload.php uninstall.php readme.txt vendor/plugin-update-checker/plugin-update-checker.php; do
+            [ -f "$f" ] || { echo "::error::Missing $f in zip payload"; exit 1; }
+          done
+
+          VERSION="${GITHUB_REF_NAME#v}"
+          STAGE="/tmp/neocdn-media-offload"
+          rm -rf "$STAGE" && mkdir -p "$STAGE/neocdn-media-offload"
+
+          # .distignore is the single source of truth for what ships.
+          rsync -a --exclude-from=.distignore ./ "$STAGE/neocdn-media-offload/"
+
+          cd "$STAGE"
+          zip -qr "/tmp/neocdn-media-offload-$VERSION.zip" neocdn-media-offload
+          unzip -l "/tmp/neocdn-media-offload-$VERSION.zip"
+          echo "zip=/tmp/neocdn-media-offload-$VERSION.zip" >> "$GITHUB_OUTPUT"
+
+      - name: Lint the final zip payload
+        run: |
+          cd /tmp/neocdn-media-offload
+          find . -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Create GitHub Release and attach zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          NOTES=$(awk -v v="$VERSION" '
+            $0 ~ "^## \\[" v "\\]" {flag=1; next}
+            flag && /^## \[/ {exit}
+            flag {print}
+          ' CHANGELOG.md | sed '/./,$!d')
+          if [ -z "$NOTES" ]; then
+            NOTES="Release v$VERSION. See CHANGELOG.md for details."
+          fi
+          gh release create "$GITHUB_REF_NAME" \
+            --title "NeoCDN Media Offload v$VERSION" \
+            --notes "$NOTES" \
+            "${{ steps.build.outputs.zip }}"

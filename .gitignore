@@ -1,0 +1,18 @@
+# Dev artifacts
+vendor/
+node_modules/
+.phpcs-cache
+
+# Build artifacts
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# AI tooling
+.cursor/
+.claude/
+
+# Composer
+composer.lock

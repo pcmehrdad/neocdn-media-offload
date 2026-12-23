@@ -1,0 +1,27 @@
+# Files excluded from the release zip / distribution.
+.github
+.git
+.gitignore
+composer.json
+composer.lock
+phpcs.xml.dist
+.distignore
+CHANGELOG.md
+README.md
+languages/*.po
+languages/*.mo
+node_modules
+*.zip
+.DS_Store
+.cursor
+.claude
+.phpcs-cache
+wp-tests-config.php
+vendor/bin
+vendor/composer
+vendor/autoload.php
+vendor/squizlabs
+vendor/wp-coding-standards
+vendor/phpcsstandards
+vendor/dealerdirect
+tests

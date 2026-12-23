@@ -1,0 +1,248 @@
+# Copyright (C) 2026 NeoCDN
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-23T17:10:58+00:00\n"
+"Project-Id-Version: NeoCDN Media Offload 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/neocdn-media-offload\n"
+"X-Domain: neocdn-media-offload\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: neocdn-media-offload.php:3
+#: includes/class-admin.php:91
+#: includes/class-admin.php:92
+#: includes/class-admin.php:325
+msgid "NeoCDN Media Offload"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: neocdn-media-offload.php:4
+msgid "https://github.com/pcmehrdad/neocdn-media-offload"
+msgstr ""
+
+#. Description of the plugin
+#: neocdn-media-offload.php:5
+msgid "Offload WordPress media uploads to NeoCDN (S3-compatible API) and serve them from your CDN URL."
+msgstr ""
+
+#. Author of the plugin
+#: neocdn-media-offload.php:9
+#: includes/class-admin.php:106
+msgid "NeoCDN"
+msgstr ""
+
+#: includes/class-admin.php:79
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php:124
+msgid "Offloaded"
+msgstr ""
+
+#: includes/class-admin.php:128
+msgid "Error"
+msgstr ""
+
+#: includes/class-admin.php:132
+msgid "Local"
+msgstr ""
+
+#: includes/class-admin.php:155
+msgid "Retry NeoCDN offload"
+msgstr ""
+
+#: includes/class-admin.php:167
+msgid "Forbidden"
+msgstr ""
+
+#: includes/class-admin.php:264
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-admin.php:266
+msgid "Connection OK — NeoCDN answered HeadBucket."
+msgstr ""
+
+#: includes/class-admin.php:268
+msgid "Connection failed:"
+msgstr ""
+
+#: includes/class-admin.php:270
+msgid "NeoCDN offload retry succeeded."
+msgstr ""
+
+#: includes/class-admin.php:272
+msgid "NeoCDN offload retry failed:"
+msgstr ""
+
+#: includes/class-admin.php:307
+msgid "Some media failed NeoCDN offload — check the NeoCDN column and use “Retry NeoCDN offload”."
+msgstr ""
+
+#: includes/class-admin.php:308
+msgid "Media Library"
+msgstr ""
+
+#: includes/class-admin.php:326
+msgid "Send Media Library uploads to NeoCDN’s S3 API and rewrite public URLs to your CDN serve path."
+msgstr ""
+
+#: includes/class-admin.php:330
+msgid "Some values are locked by wp-config.php constants (NEOCDN_*)."
+msgstr ""
+
+#: includes/class-admin.php:339
+msgid "Enable offload"
+msgstr ""
+
+#: includes/class-admin.php:343
+msgid "Upload new media to NeoCDN"
+msgstr ""
+
+#: includes/class-admin.php:348
+msgid "Rewrite all media URLs"
+msgstr ""
+
+#: includes/class-admin.php:352
+msgid "Serve every attachment from Public CDN base (ignore _neocdn_offloaded)"
+msgstr ""
+
+#: includes/class-admin.php:355
+msgid "Use this after a manual/bulk migrate when all files already live on NeoCDN. Broken images appear if some files are not on the CDN yet. The NeoCDN column still shows which items this plugin itself offloaded."
+msgstr ""
+
+#: includes/class-admin.php:360
+msgid "S3 API endpoint"
+msgstr ""
+
+#: includes/class-admin.php:363
+msgid "NeoCDN api port, path-style. Production stacks use :4001 (not :4101). WordPress must be able to reach this host — open the firewall for the WP server IP."
+msgstr ""
+
+#: includes/class-admin.php:367
+msgid "Region"
+msgstr ""
+
+#: includes/class-admin.php:371
+msgid "Bucket"
+msgstr ""
+
+#: includes/class-admin.php:375
+msgid "Access key"
+msgstr ""
+
+#: includes/class-admin.php:379
+msgid "Secret key"
+msgstr ""
+
+#: includes/class-admin.php:381
+msgid "(unchanged)"
+msgstr ""
+
+#: includes/class-admin.php:382
+msgid "Leave blank to keep the current secret. Re-enter before Save &amp; Test if you just set it."
+msgstr ""
+
+#: includes/class-admin.php:386
+msgid "Public CDN base URL"
+msgstr ""
+
+#: includes/class-admin.php:389
+msgid "Serve URL + route base_path (must end with /). Example: https://cdn.example.com/myfiles/"
+msgstr ""
+
+#: includes/class-admin.php:393
+msgid "S3 key prefix"
+msgstr ""
+
+#: includes/class-admin.php:396
+msgid "Default wp-content/uploads/ matches NeoCDN strip_prefixes. Public URLs still use the path after uploads/."
+msgstr ""
+
+#: includes/class-admin.php:400
+msgid "Remove local files"
+msgstr ""
+
+#: includes/class-admin.php:404
+msgid "Delete files from wp-content/uploads after a successful upload to NeoCDN"
+msgstr ""
+
+#: includes/class-admin.php:411
+msgid "Save settings"
+msgstr ""
+
+#: includes/class-admin.php:412
+msgid "Save &amp; Test connection"
+msgstr ""
+
+#: includes/class-admin.php:414
+msgid "Save & Test runs HeadBucket (~12s max). If it spins, the API is usually unreachable from this server (wrong port or firewall DROP)."
+msgstr ""
+
+#: includes/class-admin.php:418
+msgid "How it maps"
+msgstr ""
+
+#: includes/class-admin.php:420
+msgid "WP saves under uploads/2024/07/photo.jpg"
+msgstr ""
+
+#: includes/class-admin.php:421
+msgid "Plugin PUTs to s3://bucket/wp-content/uploads/2024/07/photo.jpg"
+msgstr ""
+
+#: includes/class-admin.php:422
+msgid "NeoCDN strips wp-content/uploads/ → stores 2024/07/photo.jpg"
+msgstr ""
+
+#: includes/class-admin.php:423
+msgid "Public URL becomes {CDN base}2024/07/photo.jpg"
+msgstr ""
+
+#: includes/class-admin.php:426
+msgid "wp-config.php (optional)"
+msgstr ""
+
+#: includes/class-client.php:42
+msgid "Local file is not readable."
+msgstr ""
+
+#: includes/class-client.php:46
+msgid "Failed to read local file."
+msgstr ""
+
+#: includes/class-client.php:117
+msgid "Endpoint and bucket are required."
+msgstr ""
+
+#: includes/class-client.php:120
+msgid "Access key and secret key are required."
+msgstr ""
+
+#: includes/class-client.php:192
+msgid "curl_init failed."
+msgstr ""
+
+#. translators: %s: endpoint URL
+#: includes/class-client.php:232
+#, php-format
+msgid "Timed out reaching NeoCDN (%s). Check endpoint port (prod=4001), firewall allowing this WordPress server IP, and that the API is up."
+msgstr ""
+
+#. translators: 1: HTTP status, 2: body snippet
+#: includes/class-client.php:249
+#: includes/class-client.php:398
+#, php-format
+msgid "NeoCDN S3 error HTTP %1$d: %2$s"
+msgstr ""
+
+#: includes/class-offload.php:358
+msgid "No local files to offload."
+msgstr ""

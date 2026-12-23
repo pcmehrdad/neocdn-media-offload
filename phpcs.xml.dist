@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<ruleset name="NeoCDN Media Offload">
+	<description>WordPress coding standard for the NeoCDN Media Offload plugin.</description>
+
+	<!-- Scan the plugin source only. -->
+	<file>.</file>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="parallel" value="8"/>
+	<arg name="colors"/>
+	<arg value="sp"/> <!-- Show sniff codes and progress. -->
+
+	<!-- WordPress coding standards (core + docs + extra). -->
+	<rule ref="WordPress"/>
+
+	<!-- Plugin requirement: PHP 8.2+. -->
+	<config name="testVersion" value="8.2-"/>
+
+	<!-- Real API compatibility for PHP 8.2+ (PHPCompatibilityWP). -->
+	<rule ref="PHPCompatibilityWP"/>
+
+	<!-- Text domain. -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="neocdn-media-offload"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Prefix check. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="neocdn_media_offload"/>
+				<element value="NeoCDN_Media_Offload"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- The plugin talks to an S3 API over curl; file_get_contents on a local file and
+	     parse_str on a parsed URL query are intentional and safe here. -->
+	<rule ref="WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents">
+		<exclude-pattern>includes/class-client.php</exclude-pattern>
+	</rule>
+
+	<!-- Class files use the project's class-<name>.php convention; keep the strict
+	     name-matching rule off so the class prefix rename does not fight the file names. -->
+	<rule ref="WordPress.Files.FileName">
+		<properties>
+			<property name="strict_class_file_names" value="false"/>
+		</properties>
+	</rule>
+
+	<!-- Direct DB access: the plugin runs prepared meta lookups during uploads and a
+	     one-shot meta cleanup in uninstall.php; both are intentional. -->
+	<rule ref="WordPress.DB.DirectDatabaseQuery">
+		<severity>0</severity>
+	</rule>
+
+	<!-- One-shot meta cleanup in uninstall.php; no WP API covers bulk meta deletion. -->
+	<rule ref="WordPress.DB.SlowDBQuery">
+		<exclude-pattern>uninstall\.php</exclude-pattern>
+	</rule>
+
+	<!-- curl is deliberately preferred over WP HTTP for Host-header signing fidelity;
+	     wp_remote_* would rewrite the Host header and break SigV4. -->
+	<rule ref="WordPress.WP.AlternativeFunctions">
+		<properties>
+			<property name="exclude" type="array">
+				<element value="curl"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- is_writable() before unlink of our own just-written upload files. -->
+	<rule ref="WordPress.WP.AlternativeFunctions.file_system_operations_is_writable">
+		<exclude-pattern>includes/class-offload\.php</exclude-pattern>
+	</rule>
+
+	<!-- Minimum supported WP version for deprecated-API sniffs. -->
+	<config name="minimum_supported_wp_version" value="6.0"/>
+</ruleset>
